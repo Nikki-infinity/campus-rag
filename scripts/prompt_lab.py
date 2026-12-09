@@ -70,8 +70,9 @@ if __name__ == "__main__":
 
     for name, system in PROMPTS.items():
         answer = ask(system, question)
-        refused = "未提及" in answer
-        flag = "✅ 拒答" if refused else "⚠️ 可能编了"
+        # 注意：这只是"拒答了没有"，不代表"答得对不对"。
+        # 资料里本来就有答案时，作答才是对的。
+        flag = "（拒答）" if "未提及" in answer else "（作答）"
         print(f"\n【{name}】{flag}")
         print(answer)
         print("-" * 60)
