@@ -21,7 +21,7 @@ class ChatRequest(BaseModel):
     """请求体：Pydantic 会自动校验字段，不合法直接返回 422。"""
 
     question: str = Field(..., min_length=1, max_length=500, description="用户的问题")
-    top_k: int = Field(3, ge=1, le=10, description="检索几块资料")
+    top_k: int = Field(5, ge=1, le=10, description="检索几块资料")
 
 
 @app.get("/api/health")

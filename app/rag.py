@@ -39,7 +39,7 @@ _llm = OpenAI(
 _collection = chromadb.PersistentClient(path=str(DB_DIR)).get_collection(COLLECTION)
 
 
-def retrieve(question: str, top_k: int = 3) -> list[dict]:
+def retrieve(question: str, top_k: int = 5) -> list[dict]:
     """把问题变向量，从库里取最相关的 top_k 块。"""
     vector = _embedder.embeddings.create(model=EMBED_MODEL, input=[question]).data[0].embedding
     result = _collection.query(query_embeddings=[vector], n_results=top_k)
@@ -59,7 +59,7 @@ def build_context(hits: list[dict]) -> str:
     )
 
 
-def answer(question: str, top_k: int = 3, min_score: float = 0.0) -> dict:
+def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
     """完整流程：检索 -> 低分则拒答 -> 拼资料 -> 调模型 -> 返回答案与来源。"""
     hits = retrieve(question, top_k)
 
@@ -94,7 +94,7 @@ def answer(question: str, top_k: int = 3, min_score: float = 0.0) -> dict:
     }
 
 
-def answer_stream(question: str, top_k: int = 3, min_score: float = 0.0):
+def answer_stream(question: str, top_k: int = 5, min_score: float = 0.0):
     """流式版本：先吐来源，再一个字一个字吐答案。
 
     产出的事件（生成器，逐个 yield）：

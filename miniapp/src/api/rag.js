@@ -2,7 +2,7 @@ import { request, baseUrl } from '../utils/request'
 import { createSSEParser, decodeUtf8 } from '../utils/sse'
 
 // 问问题（非流式版）
-export function ask(question, topK = 3) {
+export function ask(question, topK = 5) {
 	return request({
 		url: '/api/chat',
 		method: 'POST',
@@ -23,7 +23,7 @@ export function listDocuments() {
 
 // 问问题（流式版）
 // onEvent 会依次收到：{type:'sources'}、多个 {type:'delta'}、{type:'done'}
-export async function askStream(question, onEvent, topK = 3) {
+export async function askStream(question, onEvent, topK = 5) {
 	const payload = { question, top_k: topK }
 
 	// #ifdef H5

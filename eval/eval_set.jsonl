@@ -1,0 +1,50 @@
+{"id": "f01", "type": "fact", "question": "如果家庭经济状况发生变化，我什么时候可以向院系提出申请？", "answerable": true, "reference_answer": "学生在校期间如家庭经济状况发生变化，可随时向院系提出申请。", "source_pages": [113]}
+{"id": "f02", "type": "fact", "question": "补退选第二阶段可以选课吗？本科生体育课能在这个阶段删课吗？", "answerable": true, "reference_answer": "不可选课，只可删除已选课程，但本科生体育课不可在此阶段删课。", "source_pages": [37]}
+{"id": "f03", "type": "fact", "question": "学校学生社团工作由谁统一领导？", "answerable": true, "reference_answer": "学校党委统一领导学生社团工作。", "source_pages": [149]}
+{"id": "f04", "type": "fact", "question": "我对学校拟作出的纪律处分有异议，应该在收到告知书后多久内提出陈述、申辩？", "answerable": true, "reference_answer": "在拟处分告知书送达之日起五个工作日内向主管机构提出书面或口头陈述、申辩。", "source_pages": [85]}
+{"id": "f05", "type": "fact", "question": "地方研究院在转化知识产权过程中产生的知识产权归谁所有？", "answerable": true, "reference_answer": "由学校与地方研究院共有，由学校统筹管理，地方研究院按照学校相关规定分享相关权益。", "source_pages": [157]}
+{"id": "f06", "type": "fact", "question": "校内借用30－50人的多功能教室，4小时的费用是多少？", "answerable": true, "reference_answer": "480.00元/4小时", "source_pages": [161]}
+{"id": "f07", "type": "fact", "question": "如果学生被给予警告处分，需要参加多少小时的社区服务？", "answerable": true, "reference_answer": "二十小时", "source_pages": [103]}
+{"id": "f08", "type": "fact", "question": "网络学堂会单独采集用户的哪些信息？这些信息可以修改吗？", "answerable": true, "reference_answer": "会单独采集用户的邮箱和电话信息，并允许用户编辑修改。", "source_pages": [164]}
+{"id": "f09", "type": "fact", "question": "如果我对课程成绩有异议，应该在什么时间内向哪里提出复议申请？", "answerable": true, "reference_answer": "成绩复议期一般为开学第一周，学生须在复议期内向开课院系提出复议申请。", "source_pages": [41]}
+{"id": "f10", "type": "fact", "question": "课程作业抄袭严重的话，会受到什么处分？", "answerable": true, "reference_answer": "给予警告以上、留校察看以下处分。", "source_pages": [76]}
+{"id": "f11", "type": "fact", "question": "学生因为患病无法继续在学校学习，可以申请转学吗？", "answerable": true, "reference_answer": "可以申请转学。", "source_pages": [21]}
+{"id": "f12", "type": "fact", "question": "2024年本科开放辅修学位专业中，心理学是哪个院系开设的？", "answerable": true, "reference_answer": "社会科学学院", "source_pages": [170]}
+{"id": "f13", "type": "fact", "question": "学生受处分期间因故休学，休学的时间算不算在处分期里？", "answerable": true, "reference_answer": "不计入处分期。", "source_pages": [83]}
+{"id": "f14", "type": "fact", "question": "博士生在学位论文答辩通过后，申请博士学位时需要提交哪些材料？", "answerable": true, "reference_answer": "（一）博士学位课程成绩单；（二）博士学位论文答辩申请书；（三）指导教师和论文评阅人对博士学位论文的学术评议书；（四）博士学位论文答辩委员会决议书；（五）博士学位论文答辩会记录；（六）博士学位审批表。", "source_pages": [29]}
+{"id": "f15", "type": "fact", "question": "建筑学专业的学制是几年？", "answerable": true, "reference_answer": "五年", "source_pages": [165]}
+{"id": "f16", "type": "fact", "question": "学校在对涉嫌违纪学生进行第一次谈话时，应当告知学生享有哪些权利？", "answerable": true, "reference_answer": "（一）委托代理人的权利；（二）在法律允许的范围内自行收集证据的权利；（三）法律法规等规定的其他权利。", "source_pages": [90]}
+{"id": "f17", "type": "fact", "question": "新生如果因故不能按期入学，应该怎么办？", "answerable": true, "reference_answer": "应当提前向录取学院、学系按要求正式请假；未请假或者请假逾期的，除因不可抗力等正当事由以外，视为放弃入学资格。", "source_pages": [16]}
+{"id": "f18", "type": "fact", "question": "如果学生在违纪事件处理过程中作伪证，会受到什么处分？", "answerable": true, "reference_answer": "给予警告以上处分。", "source_pages": [80]}
+{"id": "f19", "type": "fact", "question": "课程编号的第一位数字代表什么？", "answerable": true, "reference_answer": "该课所属课程类型", "source_pages": [172]}
+{"id": "f20", "type": "fact", "question": "收到学位分委员会通知后，如果当事人有异议，应在多长时间内、向谁提出书面申辩？", "answerable": true, "reference_answer": "在收到通知后5个工作日内，可向学位分委员会提出书面申辩。", "source_pages": [33]}
+{"id": "f21", "type": "fact", "question": "在微信群里发布信息时，除了要遵守第七、八条规定，还不能泄露什么？", "answerable": true, "reference_answer": "学校的各项保密管理规定的内容", "source_pages": [163]}
+{"id": "f22", "type": "fact", "question": "我把宿舍里的桌子私自挪到阳台了，还没造成什么后果，会被怎么处理？", "answerable": true, "reference_answer": "给予书面警示处理。", "source_pages": [129]}
+{"id": "f23", "type": "fact", "question": "这个规定由哪个部门负责解释？", "answerable": true, "reference_answer": "学生工作指导委员会办公室", "source_pages": [148]}
+{"id": "f24", "type": "fact", "question": "入学分级考试4级的学生，英语阅读写作（A）可以直接免修吗？能拿到学分吗？", "answerable": true, "reference_answer": "可以，4级学生可直接免修阅读写作（A）并取得2学分。", "source_pages": [46]}
+{"id": "f25", "type": "fact", "question": "如果我把条码模糊的书放进自助还书机，还书日期怎么算？", "answerable": true, "reference_answer": "还书日期按图书入箱时间计算，工作人员会在当天或下一个工作日做还书处理。", "source_pages": [140]}
+{"id": "f26", "type": "fact", "question": "谈话笔录核对无误后，需要谁签名、注明日期？", "answerable": true, "reference_answer": "由谈话人和被谈话人逐页签名、注明日期。", "source_pages": [90]}
+{"id": "f27", "type": "fact", "question": "学生一般在什么时候可以申请转专业？", "answerable": true, "reference_answer": "一年级或者二年级时按照学校有关规定申请转专业。", "source_pages": [21]}
+{"id": "f28", "type": "fact", "question": "办理离校后还能继续使用网络学堂吗？", "answerable": true, "reference_answer": "不再提供网络学堂使用服务。", "source_pages": [162]}
+{"id": "f29", "type": "fact", "question": "一学期因病假、事假缺课累计达到该学期课程总学时多少，就应当休学？", "answerable": true, "reference_answer": "三分之一。", "source_pages": [20]}
+{"id": "f30", "type": "fact", "question": "军训时如果卫生检查累计三次以上不合格，会有什么后果？", "answerable": true, "reference_answer": "进行批评教育，情节严重者取消其评优资格。", "source_pages": [63]}
+{"id": "m01", "type": "multi_hop", "question": "我是清华大学的一名本科生，第一次举办课外活动时不小心违反了校规且情节比较轻微，如果主动承认错误，能不能通过服务消过免予处分？", "answerable": true, "reference_answer": "可以。根据规定，学生举办课外活动必须遵守国家法律法规和校规校纪；而初次违反校规校纪、情节比较轻微且经过教育主动承认错误的，可以申请通过服务消过免予处分。", "source_pages": [82, 143]}
+{"id": "m02", "type": "multi_hop", "question": "如果一名本科生因家庭遭遇严重自然灾害而经济困难，想申请临时困难补助，同时他还要完成公共外语的学分要求，那么他在申请补助的同时，公共外语课程至少需要修多少学分、其中英语综合能力课组占多少学分？", "answerable": true, "reference_answer": "临时困难补助属于困难补助的一种，符合“家庭遭遇严重自然灾害”可申请，需填写《清华大学学生临时困难补助申请表》，经院系提名或初审、学生资助管理中心审批后由银行代发；公共外语方面，本科生应修公共外语课程8学分，其中英语综合能力课组要求修4学分（符合条件可免修），其余4学分在第二外语、外国语言文化、外语专项提高三个课组修读。", "source_pages": [45, 123]}
+{"id": "m03", "type": "multi_hop", "question": "我是刚入学的家庭经济困难新生，如果开通图书馆借书权限并想及时收到图书过期通知，我该登记哪些联系方式？", "answerable": true, "reference_answer": "新生开通借书权限时必须登记邮箱以接收邮件通知；要接收微信通知，需在“我的图书馆”补充手机号码并勾选希望接收微信通知（先绑定微信）、完成电子身份服务系统手机号绑定，并关注清华大学企业公众号。家庭经济困难学生还可了解学校资助体系，因为家庭经济情况无法负担求学费用时可申请资助。", "source_pages": [115, 139]}
+{"id": "m04", "type": "multi_hop", "question": "博士学位论文答辩委员会中，申请人指导教师最多几人可以担任委员，且答辩委员会主席不能由谁担任？", "answerable": true, "reference_answer": "最多1人；不能由申请人指导教师担任。", "source_pages": [28, 132]}
+{"id": "m05", "type": "multi_hop", "question": "一名学生在考试过程中用通讯设备传接试题答案，按学校规定会受到什么处分，以及该学生所在系所的系所号如何查询？", "answerable": true, "reference_answer": "根据考试纪律规定，使用通讯设备或其他器材、物品等传接试题答案或与考试内容相关资料，属于第二十五条所列作弊情形，应给予留校察看以上处分；其所在系所的系所号可在清华大学开课单位编号对照表中，按系所名称对应的“系所号”一栏查询。", "source_pages": [77, 173]}
+{"id": "m06", "type": "multi_hop", "question": "我在未央书院读建筑学，如果我把实验室的易燃化学品擅自带出规定保管场所，会受什么处分？", "answerable": true, "reference_answer": "建筑学院、秀钟书院和未央书院设有建筑学专业；按照学生纪律处分实施细则第三条，将易燃等危险品擅自带出规定保管场所的，给予严重警告以上处分。", "source_pages": [73, 165]}
+{"id": "m07", "type": "multi_hop", "question": "学生军训期间如果因身体原因申请半训或缓训，需要提交什么证明？军训服装费由谁负担？", "answerable": true, "reference_answer": "需同时提交校医院诊断证明或其他相关证明；军训服装费由受训学生自行负担，家庭经济困难的可向学校申请补助。", "source_pages": [61, 77]}
+{"id": "m08", "type": "multi_hop", "question": "学生申诉处理委员会的复查结论书由谁签字后生效，而硕士学位论文答辩前答辩委员会成员名单在特殊情况下由谁审批？", "answerable": true, "reference_answer": "复查结论书由主任签字后生效；特殊情况下答辩委员会成员名单需报校学位评定委员会审批。", "source_pages": [26, 99]}
+{"id": "m09", "type": "multi_hop", "question": "我想在校内成立学生社团，发起人需要满足哪些条件，社团年审时又主要审查哪些内容？", "answerable": true, "reference_answer": "申请成立学生社团须有二十名以上学校在读学生联合发起，所有发起人未受过学校纪律处分且具备开展社团活动所必备的基本素质；年审内容包括学生社团成员构成、负责人工作及学习情况、年度活动清单、指导教师工作情况、业务指导单位意见、财务状况、有无违纪违规情况等。", "source_pages": [136, 151]}
+{"id": "m10", "type": "multi_hop", "question": "学生社团年审不合格被要求整改，若需向社团负责人送达相关通知，在负责人已离校且挂号信回执日期与送达回证不一致时，应如何确定送达日期？", "answerable": true, "reference_answer": "以挂号信回执上的收件日期为送达日期。", "source_pages": [35, 151]}
+{"id": "u01", "type": "unanswerable", "question": "食堂几点开门？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u02", "type": "unanswerable", "question": "宿舍 WiFi 密码是多少？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u03", "type": "unanswerable", "question": "快递站在哪？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u04", "type": "unanswerable", "question": "校园卡怎么充值？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u05", "type": "unanswerable", "question": "校车多久一班？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u06", "type": "unanswerable", "question": "体育馆怎么预约？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u07", "type": "unanswerable", "question": "宿舍几点熄灯？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u08", "type": "unanswerable", "question": "哪个食堂最好吃？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u09", "type": "unanswerable", "question": "校园网一个月多少钱？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
+{"id": "u10", "type": "unanswerable", "question": "学校理发店几点关门？", "answerable": false, "reference_answer": "资料中未提及", "source_pages": []}
