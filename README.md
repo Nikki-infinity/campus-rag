@@ -15,6 +15,14 @@
 - 接口文档：<https://roller-pros-expression-maintaining.trycloudflare.com/docs>
 - 健康检查：<https://roller-pros-expression-maintaining.trycloudflare.com/api/health>
 
+### 微信小程序体验版
+
+![体验版二维码](docs/screenshots/experience-qr.png)
+
+- 体验版二维码有效期至 2026-12-22
+- 四个页面：问答（SSE 流式 + 引用卡片）/ 历史（本地存储 + 恢复）/ 文档 / 关于
+- 真机请求后端需要「打开调试」模式（后端目前是本机隧道，正式域名待部署）
+
 ---
 
 ## 技术栈
