@@ -70,7 +70,8 @@ py -3.13 -m venv .venv
 #    DEEPSEEK_API_KEY=sk-xxx      对话模型
 #    SILICONFLOW_API_KEY=sk-xxx   embedding（DeepSeek 不提供 embedding）
 
-# 3. 准备语料（data/ 不进仓库）。把 PDF 放进 data\pdfs\ 后：
+# 3. 语料与向量库：仓库已带一份演示数据（data/）。
+#    要换资料时，把新 PDF 放进 data\pdfs\ 后重跑这三步：
 .\.venv\Scripts\python.exe scripts\parse_pdf.py      # 解析
 .\.venv\Scripts\python.exe scripts\chunk_pdf.py      # 切分 → data\chunks.jsonl
 .\.venv\Scripts\python.exe scripts\ingest.py         # 向量入库 → data\chroma\
@@ -119,7 +120,7 @@ campus-rag/
 │   └── sse_client.py     SSE 客户端（验证流式）
 ├── eval/                 评测集、结果、报告、badcase 分析
 ├── miniapp/              uni-app 前端（H5 + 微信小程序）
-├── data/                 本地数据（PDF、切分结果、向量库，不进仓库）
+├── data/                 演示数据（PDF、切分结果、向量库；已随仓库提供）
 ├── start-dev.bat         一键启动前后端
 └── requirements.txt
 ```
