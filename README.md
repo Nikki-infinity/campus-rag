@@ -1,40 +1,144 @@
 # campus-rag
 
-校园知识库问答系统：把培养方案、课程资料、办事指南等 PDF 做成**可溯源**的问答服务。
-用户提问 → 检索相关片段 → 依据片段回答，并标注来源文档与页码。
+**校园知识库问答系统（RAG）**：把学生手册 / 培养方案 / 办事指南等 PDF 做成可溯源的问答服务。
+用户提问 → 检索最相关的片段 → 依据片段回答，并标注来源**文档与页码**；资料中没有答案时明确拒答。
+
+支持 **命令行、HTTP API（SSE 流式）、H5、微信小程序** 四种入口，一套后端。
+
+---
+
+## 在线体验（临时）
+
+> ⚠️ 下面是通过 Cloudflare 临时隧道暴露的本机服务：**仅在我电脑运行时有效，地址会变**。
+> 长期稳定地址见「部署」一节（待完成）。
+
+- 接口文档：<https://roller-pros-expression-maintaining.trycloudflare.com/docs>
+- 健康检查：<https://roller-pros-expression-maintaining.trycloudflare.com/api/health>
+
+---
 
 ## 技术栈
 
-- 后端：FastAPI + uvicorn
-- 检索：Chroma（向量库）
-- 模型：DeepSeek API
-- 前端（后续）：uni-app（微信小程序 + H5）
+| 层 | 技术 |
+|---|---|
+| 后端 | FastAPI · uvicorn · Pydantic |
+| 向量检索 | Chroma（cosine）· `BAAI/bge-m3`（1024 维，硅基流动 API） |
+| 生成模型 | DeepSeek `deepseek-chat` |
+| PDF 处理 | pypdf |
+| 前端 | uni-app（Vue3 + Vite），一套代码出 H5 + 微信小程序 |
 
-## 启动方式
+## 架构
 
-```powershell
-# 1. 创建虚拟环境
-py -3.13 -m venv .venv
-
-# 2. 安装依赖
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-
-# 3. 启动服务
-.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+PDF(176页)
+   │ parse_pdf.py        逐页提取文字，保留页码
+   ▼
+chunks.jsonl(319块)    ── 去页眉页脚 · 500字窗口 · 80字重叠 · 丢弃 <60 字块
+   │ ingest.py          调 bge-m3 → 1024 维向量
+   ▼
+Chroma(319条)
+   │ retrieve()         问题向量化 → 取 top-5
+   ▼
+DeepSeek + SYSTEM_PROMPT（只依据资料回答，没有就说"资料中未提及"）
+   │
+   ▼
+带页码引用的回答（SSE 逐字输出）
 ```
 
-打开 http://127.0.0.1:8000/docs 查看接口文档。
+## 评测结果
 
-## 接口
+自建 **50 条评测集**（30 事实型 / 10 多跳 / 10 无答案），详见 [eval/eval_report.md](eval/eval_report.md)。
 
-| 接口 | 方法 | 说明 |
-|---|---|---|
-| `/api/health` | GET | 健康检查 |
+| 指标 | 基线 top_k=3 | 优化后 top_k=5 | 目标 |
+|---|---|---|---|
+| 回答准确率 | 77.5% | **82.5%** | ≥ 80% |
+| 引用命中率 | 100% | **100%** | ≥ 85% |
+| 拒答准确率 | 90% | **90%** | ≥ 80% |
+| 首字延迟 P95 | 1.32s | **1.43s** | ≤ 2s |
+
+- 把 `top_k` 从 3 提到 5：准确率 **+5pp**，代价是首字延迟 +0.11s
+- 8 条 badcase 逐条分析见 [eval/badcase_analysis.md](eval/badcase_analysis.md)（其中 2 条是评测集本身的标注问题）
+
+## 快速开始
+
+```powershell
+# 1. 创建环境
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. 配置密钥（复制 .env.example 为 .env 后填写）
+#    DEEPSEEK_API_KEY=sk-xxx      对话模型
+#    SILICONFLOW_API_KEY=sk-xxx   embedding（DeepSeek 不提供 embedding）
+
+# 3. 准备语料（data/ 不进仓库）。把 PDF 放进 data\pdfs\ 后：
+.\.venv\Scripts\python.exe scripts\parse_pdf.py      # 解析
+.\.venv\Scripts\python.exe scripts\chunk_pdf.py      # 切分 → data\chunks.jsonl
+.\.venv\Scripts\python.exe scripts\ingest.py         # 向量入库 → data\chroma\
+
+# 4. 启动（同时开前后端）
+.\start-dev.bat
+```
+
+- 后端：<http://127.0.0.1:8000/docs>
+- H5：<http://localhost:5173>
+
+## 接口约定
+
+| 方法 | 路径 | 入参 | 返回 | 说明 |
+|---|---|---|---|---|
+| GET | `/api/health` | — | `{status, service, version}` | 健康检查 |
+| GET | `/api/documents` | — | `{count, items:[{doc, pages, chunks, chars}]}` | 已入库文档列表 |
+| POST | `/api/chat` | `{question, top_k?}` | `{answer, sources, refused, top_score}` | 一次性回答 |
+| POST | `/api/chat/stream` | `{question, top_k?}` | SSE 流 | 流式回答 |
+
+**`sources` 结构**：`[{page, doc, score}]`。拒答时为空数组。
+
+**SSE 事件**：
+
+```
+data: {"type":"sources","sources":[...],"top_score":0.737}
+data: {"type":"delta","text":"学生"}
+data: {"type":"done","refused":false}
+```
+
+前端在 `miniapp\src\api\rag.js` 里对接：H5 用 `fetch` 读流，小程序用 `uni.request` 的 `enableChunked`。
+
+## 目录结构
+
+```
+campus-rag/
+├── app/                  FastAPI 服务
+│   ├── main.py           接口层（路由、日志、异常）
+│   ├── rag.py            RAG 核心（检索 → 拼资料 → 回答）
+│   └── documents.py      文档列表统计
+├── scripts/              工具脚本
+│   ├── parse_pdf.py / chunk_pdf.py / ingest.py   入库管道
+│   ├── eval.py           评测脚本（--top-k / --tag）
+│   ├── search.py / ask.py / chat.py              命令行入口
+│   ├── gen_eval.py / fix_multi.py                评测集生成
+│   └── sse_client.py     SSE 客户端（验证流式）
+├── eval/                 评测集、结果、报告、badcase 分析
+├── miniapp/              uni-app 前端（H5 + 微信小程序）
+├── data/                 本地数据（PDF、切分结果、向量库，不进仓库）
+├── start-dev.bat         一键启动前后端
+└── requirements.txt
+```
+
+## 已知限制
+
+- 表格类 PDF 解析弱（`pypdf` 丢行列关系），部分表格题会答不出
+- 向量检索没有重排；多跳问题的第二处证据可能召回不到
+- 拒答判定用 `"未提及" in answer` 字符串匹配（计划改成模型结构化字段）
+- 语料目前是**清华大学学生手册**（公开资料，用于验证方案），后续可替换为任意学校文档
+- 公开隧道地址每次重启变化；服务无鉴权，演示完请关闭
 
 ## 进度
 
-- [x] W1 环境搭建：虚拟环境、依赖、健康检查接口
-- [ ] W2 接入 DeepSeek API（流式）
-- [ ] W3 文档解析与入库
-- [ ] W4 检索与引用
-- [ ] W5 部署与评测
+- [x] W1 环境搭建（venv / requirements / Git / 健康检查）
+- [x] W2 接入 DeepSeek API（流式、JSON 输出、Prompt 约束）
+- [x] W3 文档解析与入库（176 页 → 319 块 → Chroma）
+- [x] W4 检索与引用（带页码回答、拒答）
+- [x] W5 接口化 + SSE + 评测集（4 项指标达标）
+- [ ] 长期部署（Docker → 云平台）
+- [x] 小程序：聊天页、文档页（流式 + 引用卡片）
+- [ ] 小程序：历史页、关于页、体验版
