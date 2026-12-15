@@ -1,0 +1,12 @@
+.venv
+.git
+.idea
+miniapp
+eval
+scripts
+__pycache__
+*.pyc
+*.md
+.env
+.env.*
+start-dev.bat
