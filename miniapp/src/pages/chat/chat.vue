@@ -1,5 +1,9 @@
 <template>
 	<view class="page">
+		<view class="top-bar">
+			<text class="top-title">校园问答</text>
+			<text class="new-btn" @click="newChat">＋ 新对话</text>
+		</view>
 		<scroll-view class="msg-list" scroll-y :scroll-into-view="lastId">
 			<view
 				v-for="m in messages"
@@ -40,17 +44,58 @@
 
 <script setup>
 import { ref } from 'vue'
+import { onShow } from '@dcloudio/uni-app'
 import { askStream } from '../../api/rag'
+import {
+	createSession,
+	getActiveId,
+	loadSessions,
+	saveSessionMessages
+} from '../../utils/history'
 
-const messages = ref([
-	{ id: 1, role: 'assistant', content: '你好，我是校园问答助手。可以问我培养方案、选课、学籍相关规定。' }
-])
+const GREETING = '你好，我是校园问答助手。可以问我培养方案、选课、学籍相关规定。'
 
+const messages = ref([])
 const question = ref('')
 const sending = ref(false)
 const lastId = ref('')
+const sessionId = ref('')
 
-let nextId = 2
+let nextId = Date.now()
+
+function greetingMsg() {
+	return { id: nextId++, role: 'assistant', content: GREETING }
+}
+
+function loadActive() {
+	const sessions = loadSessions()
+	let session = sessions.find((s) => s.id === getActiveId())
+
+	if (!session) {
+		session = createSession()
+		session.messages = [greetingMsg()]
+		saveSessionMessages(session.id, session.messages)
+	}
+
+	sessionId.value = session.id
+	messages.value = session.messages.length ? session.messages : [greetingMsg()]
+	scrollToBottom()
+}
+
+onShow(loadActive)
+
+function persist() {
+	if (!sessionId.value) return
+	saveSessionMessages(sessionId.value, messages.value)
+}
+
+function newChat() {
+	const session = createSession()
+	sessionId.value = session.id
+	messages.value = [greetingMsg()]
+	persist()
+	scrollToBottom()
+}
 
 function scrollToBottom() {
 	lastId.value = ''
@@ -75,6 +120,7 @@ async function send() {
 		sources: []
 	})
 	const idx = messages.value.length - 1
+	persist()
 	scrollToBottom()
 
 	sending.value = true
@@ -97,6 +143,7 @@ async function send() {
 		messages.value[idx].content = '请求失败了：' + err.message
 	} finally {
 		sending.value = false
+		persist()
 		scrollToBottom()
 	}
 }
@@ -116,6 +163,25 @@ function showSource(source) {
 	flex-direction: column;
 	height: 100vh;
 	background-color: #f5f6fa;
+}
+
+.top-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16rpx 24rpx;
+	background-color: #ffffff;
+	border-bottom: 1rpx solid #e6e6e6;
+}
+
+.top-title {
+	font-size: 28rpx;
+	color: #888888;
+}
+
+.new-btn {
+	font-size: 26rpx;
+	color: #2979ff;
 }
 
 .msg-list {
