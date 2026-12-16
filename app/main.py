@@ -2,7 +2,7 @@ import json
 import logging
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import RedirectResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from app import documents, rag
@@ -22,6 +22,12 @@ class ChatRequest(BaseModel):
 
     question: str = Field(..., min_length=1, max_length=500, description="用户的问题")
     top_k: int = Field(5, ge=1, le=10, description="检索几块资料")
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """根路径直接跳到接口文档。"""
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/api/health")
