@@ -1,4 +1,4 @@
-# campus-rag
+﻿# campus-rag
 
 **校园知识库问答系统（RAG）**：把学生手册 / 培养方案 / 办事指南等 PDF 做成可溯源的问答服务。
 用户提问 → 检索最相关的片段 → 依据片段回答，并标注来源**文档与页码**；资料中没有答案时明确拒答。
@@ -11,9 +11,9 @@
 
 部署在 Back4App Containers（免费套餐，Docker）：
 
-- 接口文档：<https://campusrag-t115bfjn.back4.app/docs>
-- 健康检查：<https://campusrag-t115bfjn.back4.app/api/health>
-- 问答接口：`POST https://campusrag-t115bfjn.back4.app/api/chat`
+- 接口文档：<https://campusrag2-y9pt0g78.back4.app/docs>
+- 健康检查：<https://campusrag2-y9pt0g78.back4.app/api/health>
+- 问答接口：`POST https://campusrag2-y9pt0g78.back4.app/api/chat`
 
 > 免费套餐会在闲置后休眠，首次访问可能需要等 20~60 秒冷启动。
 
@@ -23,7 +23,7 @@
 
 - 体验版二维码有效期至 2026-12-22
 - 五个页面：问答（SSE 流式 + 引用卡片）/ 助手（调用 campus-agent 的 /api/agent/chat，8001 端口）/ 历史（本地存储 + 恢复）/ 文档 / 关于
-- 真机请求后端需要把 `https://campusrag-t115bfjn.back4.app` 加入小程序后台的 request 合法域名（或体验版打开调试模式）
+- 真机请求后端需要把 `https://campusrag2-y9pt0g78.back4.app` 加入小程序后台的 request 合法域名（或体验版打开调试模式）
 - 免费套餐闲置会休眠，首次访问有冷启动
 
 ---
