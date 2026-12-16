@@ -7,13 +7,15 @@
 
 ---
 
-## 在线体验（临时）
+## 在线体验
 
-> ⚠️ 下面是通过 Cloudflare 临时隧道暴露的本机服务：**仅在我电脑运行时有效，地址会变**。
-> 长期稳定地址见「部署」一节（待完成）。
+部署在 Back4App Containers（免费套餐，Docker）：
 
-- 接口文档：<https://roller-pros-expression-maintaining.trycloudflare.com/docs>
-- 健康检查：<https://roller-pros-expression-maintaining.trycloudflare.com/api/health>
+- 接口文档：<https://campusrag-t115bfjn.back4.app/docs>
+- 健康检查：<https://campusrag-t115bfjn.back4.app/api/health>
+- 问答接口：`POST https://campusrag-t115bfjn.back4.app/api/chat`
+
+> 免费套餐会在闲置后休眠，首次访问可能需要等 20~60 秒冷启动。
 
 ### 微信小程序体验版
 
@@ -21,7 +23,8 @@
 
 - 体验版二维码有效期至 2026-12-22
 - 五个页面：问答（SSE 流式 + 引用卡片）/ 助手（调用 campus-agent 的 /api/agent/chat，8001 端口）/ 历史（本地存储 + 恢复）/ 文档 / 关于
-- 真机请求后端需要「打开调试」模式（后端目前是本机隧道，正式域名待部署）
+- 真机请求后端需要把 `https://campusrag-t115bfjn.back4.app` 加入小程序后台的 request 合法域名（或体验版打开调试模式）
+- 免费套餐闲置会休眠，首次访问有冷启动
 
 ---
 
@@ -139,7 +142,7 @@ campus-rag/
 - 向量检索没有重排；多跳问题的第二处证据可能召回不到
 - 拒答判定用 `"未提及" in answer` 字符串匹配（计划改成模型结构化字段）
 - 语料目前是**清华大学学生手册**（公开资料，用于验证方案），后续可替换为任意学校文档
-- 公开隧道地址每次重启变化；服务无鉴权，演示完请关闭
+- 已部署到 Back4App 免费套餐（闲置会休眠，首次访问可能等 20~60 秒）；服务无鉴权，演示期间可随时下线
 
 ## 进度
 
@@ -148,7 +151,7 @@ campus-rag/
 - [x] W3 文档解析与入库（176 页 → 319 块 → Chroma）
 - [x] W4 检索与引用（带页码回答、拒答）
 - [x] W5 接口化 + SSE + 评测集（4 项指标达标）
-- [ ] 长期部署（Docker → 云平台）
+- [x] 长期部署（Back4App Containers，Docker）
 - [x] 小程序：聊天页、文档页（流式 + 引用卡片）
 - [x] 小程序：历史页、关于页、助手页（Agent）、体验版
 - [ ] 小程序：真机联调（需公网域名）
