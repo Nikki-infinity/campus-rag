@@ -1,8 +1,10 @@
 import json
 import logging
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import RedirectResponse, StreamingResponse
+from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from app import documents, rag
@@ -22,12 +24,6 @@ class ChatRequest(BaseModel):
 
     question: str = Field(..., min_length=1, max_length=500, description="用户的问题")
     top_k: int = Field(5, ge=1, le=10, description="检索几块资料")
-
-
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    """根路径直接跳到接口文档。"""
-    return RedirectResponse(url="/docs")
 
 
 @app.get("/api/health")
@@ -87,3 +83,10 @@ def chat_stream(req: ChatRequest):
             "X-Accel-Buffering": "no",  # 让 nginx 别缓冲，否则流式会攒成一坨
         },
     )
+
+
+# H5 前端（构建产物在 app/web）：根路径直接给聊天页面。
+# 注意：mount 必须放在最后，这样 /docs、/api/* 先被匹配，剩下的才交给静态文件。
+WEB_DIR = Path(__file__).resolve().parent / "web"
+if WEB_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(WEB_DIR), html=True), name="web")

@@ -1,4 +1,4 @@
-﻿# campus-rag
+# campus-rag
 
 **校园知识库问答系统（RAG）**：把学生手册 / 培养方案 / 办事指南等 PDF 做成可溯源的问答服务。
 用户提问 → 检索最相关的片段 → 依据片段回答，并标注来源**文档与页码**；资料中没有答案时明确拒答。
@@ -11,6 +11,7 @@
 
 部署在 Back4App Containers（免费套餐，Docker）：
 
+- 网页版（H5 聊天界面）：<https://campusrag2-y9pt0g78.back4.app/>
 - 接口文档：<https://campusrag2-y9pt0g78.back4.app/docs>
 - 健康检查：<https://campusrag2-y9pt0g78.back4.app/api/health>
 - 问答接口：`POST https://campusrag2-y9pt0g78.back4.app/api/chat`
