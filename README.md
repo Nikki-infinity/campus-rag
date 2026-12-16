@@ -71,6 +71,22 @@ DeepSeek + SYSTEM_PROMPT（只依据资料回答，没有就说"资料中未提�
 - 把 `top_k` 从 3 提到 5：准确率 **+5pp**，代价是首字延迟 +0.11s
 - 8 条 badcase 逐条分析见 [eval/badcase_analysis.md](eval/badcase_analysis.md)（其中 2 条是评测集本身的标注问题）
 
+## 压测（k6）
+
+脚本：`tests/load/rag_mixed.js`（80% `/api/chat` + 20% `/api/documents`，每次迭代 sleep 0.1s）。
+完整报告与原始 JSON：**[docs/load/REPORT.md](docs/load/REPORT.md)**、`docs/load/*.json`。
+
+| 场景 | 请求数 | QPS | P95 | P99 | 失败 | 429 |
+|---|---|---|---|---|---|---|
+| mock 50 VU × 2min | 34,409 | 286.4 | 129.3ms | 153.9ms | 0 | 0 |
+| mock 100 VU × 2min | 41,575 | 346.0 | 265.5ms | 317.1ms | 0 | 0 |
+| 真实 LLM 20 VU × 5 次 | 100 | 8.45 | 3458ms | 4761ms | 0 | 0 |
+
+- mock：`LLM_MOCK=1`、`EMBED_MOCK=1`（不调 DeepSeek / 硅基流动，检索仍走 Chroma）
+- 真实 LLM 小样本：prompt 101,207 + completion 13,006 tokens，按官网价估算 ≈ $0.023
+- 环境：本机单 worker uvicorn（Ryzen 7 8845HS / 31GB / Win11），**未压 Back4App 免费实例**
+- **局限**：单机单 worker、mock 查询向量随机（检索质量不在范围）、真实样本仅 100 请求
+
 ## 快速开始
 
 ```powershell
