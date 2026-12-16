@@ -4,6 +4,8 @@
 这样命令行脚本和 HTTP 接口共用同一份实现，改一处两边都生效。
 """
 
+import hashlib
+import math
 import os
 from pathlib import Path
 
@@ -15,6 +17,22 @@ ROOT = Path(__file__).resolve().parent.parent
 DB_DIR = ROOT / "data" / "chroma"
 COLLECTION = "campus_handbook"
 EMBED_MODEL = "BAAI/bge-m3"
+
+# 压测用 mock 开关（默认关闭，生产行为不变）：
+#   LLM_MOCK=1   不调 DeepSeek，返回固定回答
+#   EMBED_MOCK=1 不调嵌入服务，用确定性伪向量（同样 1024 维）
+MOCK_LLM = os.getenv("LLM_MOCK", "0") == "1"
+MOCK_EMBED = os.getenv("EMBED_MOCK", "0") == "1"
+MOCK_ANSWER = "这是压测模拟回答：根据资料，相关规定见来源。"
+MOCK_DELTAS = ["这是压测模拟回答：", "根据资料，", "相关规定见来源。"]
+
+
+def _mock_vector(text: str, dim: int = 1024) -> list[float]:
+    """确定性伪向量：同一文本永远得到同一个 1024 维向量（单位长度）。"""
+    digest = hashlib.sha256(text.encode("utf-8")).digest()
+    vals = [((digest[i % len(digest)] / 255.0) * 2 - 1) for i in range(dim)]
+    norm = math.sqrt(sum(v * v for v in vals)) or 1.0
+    return [v / norm for v in vals]
 
 SYSTEM_PROMPT = """你是校园资料助手，只能依据用户提供的【资料】回答问题。
 
@@ -41,7 +59,10 @@ _collection = chromadb.PersistentClient(path=str(DB_DIR)).get_collection(COLLECT
 
 def retrieve(question: str, top_k: int = 5) -> list[dict]:
     """把问题变向量，从库里取最相关的 top_k 块。"""
-    vector = _embedder.embeddings.create(model=EMBED_MODEL, input=[question]).data[0].embedding
+    if MOCK_EMBED:
+        vector = _mock_vector(question)
+    else:
+        vector = _embedder.embeddings.create(model=EMBED_MODEL, input=[question]).data[0].embedding
     result = _collection.query(query_embeddings=[vector], n_results=top_k)
     return [
         {"text": doc, "page": meta["page"], "doc": meta["doc"], "score": 1 - dist}
@@ -72,6 +93,16 @@ def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
             "top_score": round(hits[0]["score"], 3) if hits else None,
         }
 
+    sources = [{"page": h["page"], "doc": h["doc"], "score": round(h["score"], 3)} for h in hits]
+
+    if MOCK_LLM:
+        return {
+            "answer": MOCK_ANSWER,
+            "sources": sources,
+            "refused": False,
+            "top_score": round(hits[0]["score"], 3),
+        }
+
     resp = _llm.chat.completions.create(
         model="deepseek-chat",
         messages=[
@@ -86,9 +117,7 @@ def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
     return {
         "answer": text,
         # 拒答时不给引用：有来源标签会让人以为答案出自资料
-        "sources": [] if refused else [
-            {"page": h["page"], "doc": h["doc"], "score": round(h["score"], 3)} for h in hits
-        ],
+        "sources": [] if refused else sources,
         "refused": refused,
         "top_score": round(hits[0]["score"], 3),
     }
@@ -117,6 +146,12 @@ def answer_stream(question: str, top_k: int = 5, min_score: float = 0.0):
         ],
         "top_score": round(hits[0]["score"], 3),
     }
+
+    if MOCK_LLM:
+        for piece in MOCK_DELTAS:
+            yield {"type": "delta", "text": piece}
+        yield {"type": "done", "refused": False}
+        return
 
     stream = _llm.chat.completions.create(
         model="deepseek-chat",
