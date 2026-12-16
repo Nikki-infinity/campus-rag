@@ -7,6 +7,12 @@
 			}
 		},
 		{
+			"path": "pages/agent/agent",
+			"style": {
+				"navigationBarTitleText": "办事助手"
+			}
+		},
+		{
 			"path": "pages/history/history",
 			"style": {
 				"navigationBarTitleText": "历史"
@@ -34,6 +40,10 @@
 			{
 				"pagePath": "pages/chat/chat",
 				"text": "问答"
+			},
+			{
+				"pagePath": "pages/agent/agent",
+				"text": "助手"
 			},
 			{
 				"pagePath": "pages/history/history",

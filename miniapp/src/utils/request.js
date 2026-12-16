@@ -15,9 +15,10 @@ export function baseUrl() {
 }
 
 export function request({ url, method = 'GET', data = {} }) {
+	const fullUrl = /^https?:\/\//.test(url) ? url : BASE_URL + url
 	return new Promise((resolve, reject) => {
 		uni.request({
-			url: BASE_URL + url,
+			url: fullUrl,
 			method,
 			data,
 			timeout: 60000,
