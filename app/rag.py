@@ -91,6 +91,7 @@ def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
             "sources": [],
             "refused": True,
             "top_score": round(hits[0]["score"], 3) if hits else None,
+            "usage": None,
         }
 
     sources = [{"page": h["page"], "doc": h["doc"], "score": round(h["score"], 3)} for h in hits]
@@ -101,6 +102,7 @@ def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
             "sources": sources,
             "refused": False,
             "top_score": round(hits[0]["score"], 3),
+            "usage": None,
         }
 
     resp = _llm.chat.completions.create(
@@ -120,6 +122,11 @@ def answer(question: str, top_k: int = 5, min_score: float = 0.0) -> dict:
         "sources": [] if refused else sources,
         "refused": refused,
         "top_score": round(hits[0]["score"], 3),
+        "usage": {
+            "prompt_tokens": resp.usage.prompt_tokens,
+            "completion_tokens": resp.usage.completion_tokens,
+            "total_tokens": resp.usage.total_tokens,
+        } if resp.usage else None,
     }
 
 
