@@ -32,6 +32,8 @@ const QUESTIONS = [
 // 自定义指标：429 次数、token 总量、拒答次数、分端点延迟
 const http429 = new Counter('http_429');
 const tokensTotal = new Counter('tokens_total');
+const promptTokens = new Counter('prompt_tokens');
+const completionTokens = new Counter('completion_tokens');
 const chatRefused = new Counter('chat_refused');
 const chatDuration = new Trend('chat_duration_ms', true);
 const documentsDuration = new Trend('documents_duration_ms', true);
@@ -64,19 +66,27 @@ export default function () {
 		);
 
 		chatDuration.add(res.timings.duration);
-		if (res.status === 429) http429.add(1);
+		http429.add(res.status === 429 ? 1 : 0);
 
 		let hasAnswer = false;
+		let tokens = 0;
+		let promptT = 0;
+		let completionT = 0;
 		try {
 			const data = res.json();
 			hasAnswer = !!(data && data.answer);
-			if (data && data.usage && data.usage.total_tokens) {
-				tokensTotal.add(data.usage.total_tokens);
+			if (data && data.usage) {
+				tokens = data.usage.total_tokens || 0;
+				promptT = data.usage.prompt_tokens || 0;
+				completionT = data.usage.completion_tokens || 0;
 			}
 			if (data && data.refused) chatRefused.add(1);
 		} catch (e) {
 			hasAnswer = false;
 		}
+		tokensTotal.add(tokens);
+		promptTokens.add(promptT);
+		completionTokens.add(completionT);
 
 		check(res, {
 			'chat 返回 200': (r) => r.status === 200,
@@ -89,7 +99,7 @@ export default function () {
 		});
 
 		documentsDuration.add(res.timings.duration);
-		if (res.status === 429) http429.add(1);
+		http429.add(res.status === 429 ? 1 : 0);
 
 		check(res, {
 			'documents 返回 200': (r) => r.status === 200
