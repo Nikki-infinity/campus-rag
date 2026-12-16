@@ -7,7 +7,8 @@
 let BASE_URL = ''
 
 // #ifndef H5
-BASE_URL = 'http://127.0.0.1:8000'
+// 小程序端没有 Vite 代理，直接连后端公网地址
+BASE_URL = 'https://campusrag2-y9pt0g78.back4.app'
 // #endif
 
 export function baseUrl() {

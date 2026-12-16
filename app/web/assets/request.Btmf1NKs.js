@@ -1,0 +1,1 @@
+import{z as t}from"./index-CyyJKxm4.js";function e({url:e,method:r="GET",data:s={}}){const o=/^https?:\/\//.test(e)?e:""+e;return new Promise((e,a)=>{t({url:o,method:r,data:s,timeout:6e4,success:t=>{t.statusCode>=200&&t.statusCode<300?e(t.data):a(new Error("请求失败："+t.statusCode))},fail:t=>{a(new Error(t.errMsg||"网络错误"))}})})}export{e as r};
